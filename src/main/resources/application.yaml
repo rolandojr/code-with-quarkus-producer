@@ -1,0 +1,23 @@
+quarkus:
+  kafka:
+    devservices:
+      enabled: false
+  apicurio-registry:
+    devservices:
+      enabled: false
+
+mp:
+  messaging:
+    outgoing:
+      words-out:
+        connector: smallrye-kafka
+        topic: words
+        bootstrap:
+          servers: localhost:9092
+        key:
+          serializer: org.apache.kafka.common.serialization.StringSerializer
+        value:
+          serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+        schema:
+          registry:
+            url: http://localhost:8081
